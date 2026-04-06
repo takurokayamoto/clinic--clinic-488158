@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>キタミヒフ科クリニック | クリニック公式サイト</title>
+<meta name="description" content="キタミヒフ科クリニックの公式ウェブサイト。皮膚のトラブル お気軽にご相談ください">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+:root {
+  --pr: #1B4F72;
+  --pl: #2471A3;
+  --ac: #17A589;
+  --ac2: #1ABC9C;
+  --bg: #F4F8FB;
+  --tx: #1C2833;
+  --tl: #566573;
+  --wh: #FFFFFF;
+  --sh: 0 8px 32px rgba(27,79,114,.10);
+  --sh2: 0 2px 12px rgba(27,79,114,.07);
+  --radius: 16px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--tx);line-height:1.9;background:var(--bg);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.section-label{display:inline-block;color:var(--ac);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.section-title{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;color:var(--pr);margin-bottom:10px;line-height:1.3}
+.section-line{width:44px;height:3px;background:linear-gradient(90deg,var(--pr),var(--ac));border-radius:2px;margin-bottom:40px}
+
+/* ─── NAV ─── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:all .4s ease}
+.nav.on{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(27,79,114,.1);padding:14px 0}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo{font-size:1.15rem;font-weight:700;color:#fff;transition:color .3s;white-space:nowrap}
+.nav.on .nav-logo{color:var(--pr)}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.88);font-size:.82rem;font-weight:500;transition:color .3s;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+.nav-links a:hover{color:#fff;border-bottom-color:var(--ac)}
+.nav.on .nav-links a{color:var(--tl)}
+.nav.on .nav-links a:hover{color:var(--pr);border-bottom-color:var(--ac)}
+.nav-cta{background:var(--ac);color:#fff!important;padding:8px 18px!important;border-radius:50px!important;border-bottom:none!important;transition:background .3s,transform .2s!important}
+.nav-cta:hover{background:var(--ac2)!important;transform:translateY(-1px)!important}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.burger span{display:block;width:24px;height:2px;background:#fff;transition:all .3s;border-radius:2px}
+.nav.on .burger span{background:var(--tx)}
+.burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0D2B45 0%,var(--pr) 45%,var(--pl) 75%,#148F77 100%)}
+.hero-img{position:absolute;inset:0;background:url('https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;opacity:.18}
+.hero-pattern{position:absolute;inset:0;opacity:.06;background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:32px 32px}
+.hero-content{position:relative;z-index:2;color:#fff;max-width:720px;padding:100px 0 80px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:7px 18px;font-size:.82rem;margin-bottom:28px;backdrop-filter:blur(4px)}
+.hero-badge svg{flex-shrink:0}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:700;line-height:1.2;margin-bottom:18px;letter-spacing:-.01em}
+.hero h1 span{color:var(--ac2)}
+.hero-sub{font-size:1.05rem;opacity:.88;margin-bottom:16px;font-weight:300;line-height:1.8}
+.hero-meta{display:flex;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.hero-meta .m{display:flex;align-items:center;gap:7px;font-size:.85rem;opacity:.82}
+.hero-meta .m svg{width:16px;height:16px;flex-shrink:0}
+.btn-group{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-size:.9rem;font-weight:600;transition:all .3s;cursor:pointer;border:none;font-family:inherit}
+.btn-primary{background:#fff;color:var(--pr)}
+.btn-primary:hover{background:var(--ac2);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,188,156,.4)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn-outline:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.hero-wave{position:absolute;bottom:-1px;left:0;right:0;z-index:2}
+.hero-scroll{position:absolute;bottom:80px;right:48px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.5);font-size:.72rem;letter-spacing:.1em}
+.hero-scroll span{width:1px;height:48px;background:linear-gradient(to bottom,rgba(255,255,255,.5),transparent)}
+
+/* ─── ABOUT ─── */
+#about{background:#fff;padding:96px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-text p{color:var(--tl);margin-bottom:16px;line-height:1.9}
+.about-philosophy{background:linear-gradient(135deg,var(--pr),var(--pl));border-radius:var(--radius);padding:28px 32px;color:#fff;margin-top:28px}
+.about-philosophy h4{font-size:.8rem;letter-spacing:.15em;opacity:.7;margin-bottom:8px;text-transform:uppercase}
+.about-philosophy p{opacity:.92;font-size:.95rem;margin:0}
+.info-card{background:var(--bg);border-radius:var(--radius);padding:32px;border:1px solid rgba(27,79,114,.08)}
+.info-card .row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(27,79,114,.07)}
+.info-card .row:first-child{padding-top:0}
+.info-card .row:last-child{border-bottom:none;padding-bottom:0}
+.info-card .row .icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--pr),var(--pl));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-card .row .icon svg{width:18px;height:18px;stroke:#fff;fill:none}
+.info-card .row .label{font-size:.75rem;color:var(--tl);margin-bottom:3px;font-weight:500}
+.info-card .row .val{font-size:.95rem;color:var(--tx);font-weight:500;line-height:1.5}
+
+/* ─── DOCTOR ─── */
+#doctor{background:var(--bg);padding:96px 0}
+.doctor-inner{display:grid;grid-template-columns:320px 1fr;gap:64px;align-items:start}
+.doctor-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh2);text-align:center}
+.doctor-img{height:260px;background:linear-gradient(160deg,var(--pr) 0%,var(--pl) 50%,var(--ac) 100%);display:flex;align-items:center;justify-content:center}
+.doctor-img svg{width:100px;height:100px;stroke:rgba(255,255,255,.55);fill:none;stroke-width:1.2}
+.doctor-info{padding:24px}
+.doctor-info h3{font-size:1.4rem;font-weight:700;color:var(--pr);margin-bottom:4px}
+.doctor-info .pos{font-size:.82rem;color:var(--tl);margin-bottom:16px}
+.cert-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.cert-tag{background:var(--bg);border:1px solid rgba(27,79,114,.15);border-radius:50px;padding:4px 12px;font-size:.75rem;color:var(--pr);font-weight:500}
+.doctor-body h3{font-size:1.5rem;font-weight:700;color:var(--pr);margin-bottom:8px}
+.doctor-body .sub{color:var(--tl);font-size:.85rem;margin-bottom:24px}
+.doctor-body p{color:var(--tl);line-height:2;margin-bottom:16px}
+
+/* ─── SERVICES ─── */
+#services{background:#fff;padding:96px 0}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc-card{background:var(--bg);border-radius:var(--radius);overflow:hidden;transition:all .3s;border:1px solid rgba(27,79,114,.07)}
+.svc-card:hover{transform:translateY(-6px);box-shadow:var(--sh);border-color:rgba(27,79,114,.12)}
+.svc-card-top{padding:28px 28px 20px;position:relative}
+.svc-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--pr),var(--pl));display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.svc-icon svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8}
+.svc-card h3{font-size:1rem;font-weight:700;color:var(--pr);margin-bottom:10px}
+.svc-card p{font-size:.85rem;color:var(--tl);line-height:1.8}
+.svc-card-footer{padding:14px 28px;background:linear-gradient(135deg,var(--pr),var(--pl));display:flex;align-items:center;justify-content:space-between;cursor:pointer;border:none;width:100%;text-align:left}
+.svc-card-footer:hover{opacity:.88;transition:opacity .2s}
+.svc-card-footer span{font-size:.78rem;color:rgba(255,255,255,.9);font-weight:600;letter-spacing:.04em}
+.svc-card-footer svg{width:16px;height:16px;stroke:#fff;fill:none}
+.svc-card p{font-size:.85rem;color:var(--tl);line-height:1.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ─── SERVICE MODAL ─── */
+.svc-modal-overlay{position:fixed;inset:0;background:rgba(10,20,40,.55);backdrop-filter:blur(4px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.svc-modal-overlay.open{opacity:1;pointer-events:auto}
+.svc-modal{background:#fff;border-radius:20px;max-width:540px;width:100%;box-shadow:0 24px 80px rgba(0,0,0,.22);transform:translateY(24px) scale(.97);transition:transform .25s,opacity .25s;opacity:0;overflow:hidden}
+.svc-modal-overlay.open .svc-modal{transform:translateY(0) scale(1);opacity:1}
+.svc-modal-head{background:linear-gradient(135deg,var(--pr),var(--pl));padding:28px 32px;display:flex;align-items:center;gap:16px}
+.svc-modal-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.svc-modal-icon svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8}
+.svc-modal-title{color:#fff;font-size:1.15rem;font-weight:700}
+.svc-modal-body{padding:28px 32px 32px}
+.svc-modal-body p{font-size:.92rem;color:var(--tl);line-height:2;white-space:pre-wrap}
+.svc-modal-close{display:block;margin:20px auto 0;padding:10px 36px;background:linear-gradient(135deg,var(--pr),var(--pl));color:#fff;border:none;border-radius:50px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit}
+.svc-modal-close:hover{opacity:.85}
+
+/* ─── REVIEWS ─── */
+#reviews{background:var(--bg);padding:96px 0}
+.reviews-top{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;margin-bottom:48px}
+.g-badge{background:#fff;border-radius:var(--radius);padding:28px 36px;box-shadow:var(--sh2);text-align:center;min-width:160px}
+.g-logo{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:12px}
+.g-logo-text{font-size:1.1rem;font-weight:700;color:#5F6368;letter-spacing:-.02em}
+.g-logo-text span.g-blue{color:#4285F4}
+.g-logo-text span.g-red{color:#EA4335}
+.g-logo-text span.g-yellow{color:#FBBC05}
+.g-logo-text span.g-green{color:#34A853}
+.g-score{font-size:3rem;font-weight:700;color:var(--tx);line-height:1}
+.g-stars{color:#FBBC05;font-size:1.1rem;margin:6px 0}
+.g-count{font-size:.78rem;color:var(--tl)}
+.reviews-intro p{color:var(--tl);line-height:1.9}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--sh2);border:1px solid rgba(27,79,114,.06);position:relative}
+.rev-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4285F4,#34A853)}
+.rev-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rev-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--pr),var(--ac));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem;flex-shrink:0}
+.rev-name{font-weight:600;font-size:.88rem;color:var(--tx)}
+.rev-time{font-size:.75rem;color:var(--tl)}
+.rev-stars{color:#FBBC05;font-size:.9rem;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.rev-stars .google-g{width:16px;height:16px;margin-left:2px}
+.rev-text{font-size:.84rem;color:var(--tl);line-height:1.75}
+
+/* ─── HOURS ─── */
+#hours{background:#fff;padding:96px 0}
+.hours-wrap{max-width:860px;margin:0 auto}
+.hours-grid{display:grid;grid-template-columns:repeat(8,1fr);border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh2);border:1px solid rgba(27,79,114,.08)}
+.hours-cell{padding:14px 8px;text-align:center;font-size:.88rem;border-right:1px solid rgba(27,79,114,.07)}
+.hours-cell:last-child{border-right:none}
+.hours-head{background:var(--pr);color:#fff;font-weight:600;font-size:.82rem;letter-spacing:.05em;padding:16px 8px}
+.hours-head.sat{background:#2471A3}
+.hours-head.sun,.hours-head.hol{background:#922B21}
+.hours-body{background:#fff}
+.hours-body.odd{background:#F8FBFD}
+.hours-body.closed{color:#E74C3C;font-weight:600}
+.hours-note{margin-top:16px;font-size:.82rem;color:var(--tl);text-align:center}
+
+/* ─── CONTACT ─── */
+#contact{background:var(--bg);padding:96px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact-info-block{}
+.contact-info-block h3{font-size:1.1rem;font-weight:700;color:var(--pr);margin-bottom:24px}
+.c-item{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start}
+.c-item .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--pr),var(--pl));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-item .ic svg{width:20px;height:20px;stroke:#fff;fill:none}
+.c-item .lbl{font-size:.75rem;color:var(--tl);font-weight:500;margin-bottom:4px}
+.c-item .val{font-size:.95rem;color:var(--tx);font-weight:600}
+.c-item .val a{color:var(--tx)}
+.c-item .val a:hover{color:var(--pr)}
+.contact-form-block{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:var(--sh2)}
+.contact-form-block h3{font-size:1.1rem;font-weight:700;color:var(--pr);margin-bottom:28px}
+.f-group{margin-bottom:18px}
+.f-group label{display:block;font-size:.8rem;font-weight:600;color:var(--tx);margin-bottom:6px}
+.f-group input,.f-group textarea,.f-group select{width:100%;padding:11px 14px;border:1.5px solid #DDE4EA;border-radius:8px;font-family:inherit;font-size:.88rem;color:var(--tx);background:var(--bg);transition:border-color .3s;outline:none}
+.f-group input:focus,.f-group textarea:focus{border-color:var(--pl);background:#fff}
+.f-group textarea{height:110px;resize:vertical;line-height:1.7}
+.btn-send{width:100%;background:linear-gradient(135deg,var(--pr),var(--pl));color:#fff;border:none;padding:14px;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s;font-family:inherit;letter-spacing:.03em}
+.btn-send:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 20px rgba(27,79,114,.3)}
+.thanks-msg{display:none;text-align:center;color:var(--ac);font-weight:600;padding:16px;font-size:.9rem}
+
+/* ─── ACCESS ─── */
+#access{background:var(--bg);padding:96px 0}
+.access-map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh);height:420px;margin-bottom:32px;border:1px solid rgba(27,79,114,.08)}
+.access-map iframe{width:100%;height:100%;border:0;display:block}
+.access-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.acc-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--sh2);display:flex;gap:14px;align-items:flex-start}
+.acc-card .ic{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--pr),var(--ac));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acc-card .ic svg{width:18px;height:18px;stroke:#fff;fill:none}
+.acc-card .lbl{font-size:.72rem;color:var(--tl);margin-bottom:4px;font-weight:500}
+.acc-card .val{font-size:.88rem;color:var(--tx);font-weight:500;line-height:1.6}
+.acc-card .val a{color:var(--pr);font-weight:600}
+.map-link-row{text-align:center;margin-top:20px}
+
+/* ─── FOOTER ─── */
+footer{background:linear-gradient(135deg,#0D2B45,var(--pr));color:rgba(255,255,255,.82);padding:56px 0 28px}
+.footer-top{display:grid;grid-template-columns:1fr auto;gap:48px;margin-bottom:40px}
+.footer-brand .name{font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:8px}
+.footer-brand .addr{font-size:.82rem;opacity:.65;line-height:1.8;margin-bottom:4px}
+.footer-nav{display:flex;flex-direction:column;gap:10px;min-width:140px}
+.footer-nav a{font-size:.82rem;opacity:.7;transition:opacity .3s}
+.footer-nav a:hover{opacity:1}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:.75rem;opacity:.4}
+
+/* ─── MOBILE ─── */
+@media(max-width:900px){
+  .services-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.doctor-inner,.contact-grid,.footer-top{grid-template-columns:1fr}
+  .hours-grid{grid-template-columns:repeat(4,1fr)}
+  .hours-grid .hours-cell:nth-child(n+5),.hours-grid .hours-head:nth-child(n+5){border-top:1px solid rgba(27,79,114,.07)}
+  .access-info-grid{grid-template-columns:1fr 1fr}
+  .reviews-top{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px;box-shadow:0 8px 32px rgba(0,0,0,.1);gap:16px}
+  .nav-links.open{display:flex}
+  .nav-links a{color:var(--tx)!important;border-bottom:1px solid #EEF2F5!important;padding-bottom:12px!important}
+  .nav-links a:last-child{border-bottom:none!important}
+  .nav-cta{border-bottom:none!important}
+  .burger{display:flex}
+  .services-grid,.reviews-grid,.access-info-grid{grid-template-columns:1fr}
+  .hero h1{font-size:1.9rem}
+  .section-title{font-size:1.5rem}
+  .hours-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <a class="nav-logo" href="#">キタミヒフ科クリニック</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">クリニック案内</a></li>
+      <li><a href="#doctor">院長</a></li>
+      <li><a href="#services">診療内容</a></li>
+      <li><a href="#reviews">口コミ</a></li>
+      <li><a href="#hours">診療時間</a></li>
+      <li><a href="#access">アクセス</a></li>
+      <li><a href="#contact" class="nav-cta">お問い合わせ</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img"></div>
+  <div class="hero-pattern"></div>
+  <div class="container">
+    <div class="hero-content" data-aos="fade-up" data-aos-duration="900">
+      <div class="hero-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
+        Google評価 3.5　（42件のレビュー）
+      </div>
+      <h1>キタミヒフ科クリニック<br><span>クリニック</span></h1>
+      <p class="hero-sub">皮膚のトラブル お気軽にご相談ください</p>
+      <div class="hero-meta">
+        <div class="m">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          03-3991-1712
+        </div>
+        <div class="m">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          火〜土  10:00～12:50 / 15:00～17:50
+        </div>
+        <div class="m">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          日本
+        </div>
+      </div>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          お問い合わせ
+        </a>
+        <a href="#services" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          診療内容を見る
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL<span></span></div>
+  <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path fill="#ffffff" d="M0,35 C240,70 480,0 720,35 C960,70 1200,0 1440,35 L1440,70 L0,70 Z"/></svg>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div data-aos="fade-right">
+        <span class="section-label">About</span>
+        <h2 class="section-title">クリニック案内</h2>
+        <div class="section-line"></div>
+        <div class="about-text"><p>東京都練馬区（練馬駅利用）にある皮膚科。</p><p>保険治療を主体として一般皮膚科診療を行っている。</p><p>院外処方を採用しており、処方箋をかかりつけの薬局へ持参する形式。</p></div>
+        <div class="about-philosophy"><h4>診療理念</h4><p>皮膚科の専門知識を持つ医師が皮膚科全般の幅広い治療を提供。可能な限り患者の要望に沿えるような治療プランを案内。あなたにふさわしい治療計画を立てた上で治療を行う。治療内容や治療方法の相談だけでも気兼ねなく立ち寄れる。</p></div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="info-card">
+          <div class="row">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><div class="label">お電話</div><div class="val"><a href="tel:0339911712">03-3991-1712</a></div></div>
+          </div>
+          <div class="row">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="label">住所</div><div class="val">日本、〒176-0012 東京都練馬区豊玉北５丁目３−１４ 中井医院中井マンション</div></div>
+          </div>
+          <div class="row">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div><div class="label">診療時間</div><div class="val">火〜土  10:00～12:50 / 15:00～17:50</div></div>
+          </div>
+          <div class="row">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="label">メール</div><div class="val"><a href="mailto:">お問い合わせフォームをご利用ください</a></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section id="doctor">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px" data-aos="fade-up">
+      <span class="section-label">Doctor</span>
+      <h2 class="section-title">院長プロフィール</h2>
+      <div class="section-line" style="margin:12px auto 0"></div>
+    </div>
+    <div class="doctor-inner" data-aos="fade-up">
+      <div class="doctor-card">
+        <div class="doctor-img">
+          <svg viewBox="0 0 24 24" stroke-width="1.2"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a8.38 8.38 0 0113 0"/><line x1="12" y1="11" x2="12" y2="15"/><line x1="10" y1="13" x2="14" y2="13"/></svg>
+        </div>
+        <div class="doctor-info">
+          <h3>北見 周</h3>
+          <p class="pos">院長</p>
+          <div class="cert-list"><span class="cert-tag">日本皮膚科学会認定 皮膚科専門医</span><span class="cert-tag">医学博士（昭和大学）</span></div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <h3>北見 周</h3>
+        <p class="sub">院長</p>
+        <p>1992年 東海大学医学部 卒業、昭和大学医学部 皮膚科学教室 入局。1994年 太田綜合太田熱海病院 皮膚科 勤務。1996年 公立昭和病院 皮膚科 主事。1998年 昭和大学医学部 皮膚科学教室 助手。2001年 昭和大学病院附属東病院 皮膚科 病棟医長。2003年 昭和大学医学部 皮膚科学教室 医局長。2007年 豊玉北ヒフ科クリニック 継承、キタミヒフ科クリニックへ名称変更。2011年12月 医学博士号取得（昭和大学）。2011年～ 昭和大学医学部 皮膚科学教室 兼任講師。所属学会：日本皮膚科学会、日本皮膚悪性腫瘍学会、日本皮膚免疫アレルギー学会、練馬区医師会、東京都皮膚科医会、日本臨床皮膚科医会。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px" data-aos="fade-up">
+      <span class="section-label">Services</span>
+      <h2 class="section-title">診療内容</h2>
+      <div class="section-line" style="margin:12px auto 0"></div>
+    </div>
+    <div class="services-grid"><div class="svc-card" data-aos="fade-up" data-aos-delay="0">
+  <div class="svc-card-top">
+    <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+    <h3>皮膚科</h3>
+    <p>皮膚の外側だけでなく内側、毛髪、爪の疾患にも対応。外用薬や内服などの薬物療法による内科的治療だけでなく、必要に応じて外科的治療も行う。代表的な疾患に水虫、いぼ、ニキビ、蕁麻疹、湿疹、皮膚炎、虫刺され、火傷など。アトピー性皮膚炎、皮膚そう痒症、ニキビ、じんましん、水虫（足白癬・爪白癬）、いぼ（ウイルス性疣贅・伝染性軟属腫等）にも対応。</p>
+  </div>
+  <button class="svc-card-footer" data-title="皮膚科" data-desc="皮膚の外側だけでなく内側、毛髪、爪の疾患にも対応。外用薬や内服などの薬物療法による内科的治療だけでなく、必要に応じて外科的治療も行う。代表的な疾患に水虫、いぼ、ニキビ、蕁麻疹、湿疹、皮膚炎、虫刺され、火傷など。アトピー性皮膚炎、皮膚そう痒症、ニキビ、じんましん、水虫（足白癬・爪白癬）、いぼ（ウイルス性疣贅・伝染性軟属腫等）にも対応。" data-icon="<path d=&quot;M22 12h-4l-3 9L9 3l-3 9H2&quot;/>">
+    <span>詳しく見る</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div data-aos="fade-up">
+      <span class="section-label">Reviews</span>
+      <h2 class="section-title">患者様の声</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="reviews-top" data-aos="fade-up">
+      <div class="g-badge">
+        <div class="g-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span class="g-logo-text">
+            <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+          </span>
+        </div>
+        <div class="g-score">3.5</div>
+        <div class="g-stars">★★★★★</div>
+        <div class="g-count">42件のレビュー</div>
+      </div>
+      <div class="reviews-intro">
+        <p>Googleマップに寄せられた患者様からの実際のレビューです。<br>皆様からの温かいお言葉が、私たちの日々の診療の励みとなっております。<br>お気軽にご来院ください。</p>
+        <a href="https://www.google.com/maps/place/?q=place_id:ChIJyQKNcQztGGARgJtXWUIWBG4" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--pl);font-size:.85rem;font-weight:600">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Googleマップで全レビューを見る
+        </a>
+      </div>
+    </div>
+    <div class="reviews-grid"><div class="rev-card" data-aos="fade-up" data-aos-delay="0">
+  <div class="rev-top">
+    <div class="rev-avatar">H</div>
+    <div><div class="rev-name">Hi roki</div><div class="rev-time">3 年前</div></div>
+  </div>
+  <div class="rev-stars">
+    ★★★★★
+    <svg class="google-g" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+  </div>
+  <p class="rev-text">大変いい先生でした。
+評価が二分されていて心配でしたが、杞憂でした。
+
+肌もしっかり改善されて来ており、平日ですが案内も早く良かったです。
+
+コメントで患者の意見を聞いてくれないとありますが、医療分野において自分は素人なんで、ちゃんと先生の言う通り治療すればしっかり治って来ました。自分の都合ばかり押し付けての治療はおそらくどの分野でも治らないと思います。</p>
+</div>
+<div class="rev-card" data-aos="fade-up" data-aos-delay="100">
+  <div class="rev-top">
+    <div class="rev-avatar">R</div>
+    <div><div class="rev-name">R S</div><div class="rev-time">4 年前</div></div>
+  </div>
+  <div class="rev-stars">
+    ★★★★★
+    <svg class="google-g" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+  </div>
+  <p class="rev-text">皮膚の炎症でセカンドオピニオンのような形ではじめて受診しました。20代後半の女性です。
+院内は昭和のような雰囲気でしたが清潔で個人的には安心できて好きな感じでした。
+きちんと検査もして貰えて、前の病院とは違う診断でしたが、結果的にこちらで貰ったお薬で1か月分以上悩んでいた炎症が1週間程で収まりました。
+他の口コミにある先生の態度も私は全く気になりませんでした。（相性があるのかもしれませんが…）
+池袋にある皮膚科はどこも美容の方に力を入れていて治療方針に少し疑問を持っていた中、</p>
+</div>
+</div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px" data-aos="fade-up">
+      <span class="section-label">Hours</span>
+      <h2 class="section-title">診療時間</h2>
+      <div class="section-line" style="margin:12px auto 0"></div>
+    </div>
+    <div class="hours-wrap" data-aos="fade-up">
+      <div class="hours-grid"><div class="hours-cell hours-head">月</div><div class="hours-cell hours-head">火</div><div class="hours-cell hours-head">水</div><div class="hours-cell hours-head">木</div><div class="hours-cell hours-head">金</div><div class="hours-cell hours-head sat">土</div><div class="hours-cell hours-head sun">日</div><div class="hours-cell hours-head hol">祝</div><div class="hours-cell hours-body closed">休診</div><div class="hours-cell hours-body odd">10:00～12:50 / 15:00～17:50</div><div class="hours-cell hours-body">10:00～12:50 / 15:00～17:50</div><div class="hours-cell hours-body odd">10:00～12:25（午前のみ・受付12:25まで）</div><div class="hours-cell hours-body">10:00～12:50 / 15:00～17:50</div><div class="hours-cell hours-body odd">10:00～12:50（午前のみ）</div><div class="hours-cell hours-body closed">休診</div><div class="hours-cell hours-body closed">休診</div></div>
+      <p class="hours-note">※ 診療時間は変更になる場合がございます。事前にお電話でご確認ください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div data-aos="fade-up">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">お問い合わせ</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info-block" data-aos="fade-right">
+        <h3>診察のご予約・お問い合わせ</h3>
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div><div class="lbl">お電話</div><div class="val"><a href="tel:0339911712">03-3991-1712</a></div></div>
+        </div>
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="lbl">メール</div><div class="val"><a href="mailto:">お問い合わせフォームをご利用ください</a></div></div>
+        </div>
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="lbl">住所</div><div class="val">日本、〒176-0012 東京都練馬区豊玉北５丁目３−１４ 中井医院中井マンション</div></div>
+        </div>
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><div class="lbl">診療時間</div><div class="val">火〜土  10:00～12:50 / 15:00～17:50</div></div>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="contact-form-block">
+          <h3>メールでお問い合わせ</h3>
+          <form id="contactForm">
+            <div class="f-group"><label>お名前 *</label><input type="text" placeholder="山田 太郎" required></div>
+            <div class="f-group"><label>メールアドレス *</label><input type="email" placeholder="example@email.com" required></div>
+            <div class="f-group"><label>電話番号</label><input type="tel" placeholder="03-0000-0000"></div>
+            <div class="f-group"><label>メッセージ *</label><textarea placeholder="ご質問・ご相談など、お気軽にご連絡ください。" required></textarea></div>
+            <button type="submit" class="btn-send">送信する</button>
+            <p class="thanks-msg" id="thanksMsg">お問い合わせありがとうございます。担当者よりご連絡いたします。</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access">
+  <div class="container">
+    <div data-aos="fade-up">
+      <span class="section-label">Access</span>
+      <h2 class="section-title">アクセス</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="access-map" data-aos="fade-up">
+      <iframe src="https://maps.google.com/maps?q=%E3%82%AD%E3%82%BF%E3%83%9F%E3%83%92%E3%83%95%E7%A7%91%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E6%97%A5%E6%9C%AC%E3%80%81%E3%80%92176-0012%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%B7%B4%E9%A6%AC%E5%8C%BA%E8%B1%8A%E7%8E%89%E5%8C%97%EF%BC%95%E4%B8%81%E7%9B%AE%EF%BC%93%E2%88%92%EF%BC%91%EF%BC%94%20%E4%B8%AD%E4%BA%95%E5%8C%BB%E9%99%A2%E4%B8%AD%E4%BA%95%E3%83%9E%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3&hl=ja&z=16&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="access-info-grid" data-aos="fade-up">
+      <div class="acc-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="lbl">住所</div><div class="val">日本、〒176-0012 東京都練馬区豊玉北５丁目３−１４ 中井医院中井マンション</div></div>
+      </div>
+      <div class="acc-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div><div class="lbl">アクセス</div><div class="val">西武池袋線・西武有楽町線・都営地下鉄大江戸線「練馬駅」利用。近くの交差点：練馬消防署前、練馬警察署南。近くのランドマーク：練馬区役所、練馬消防署、練馬警察署。駐車場なし。</div></div>
+      </div>
+      <div class="acc-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.08-1.08a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div><div class="lbl">お電話</div><div class="val"><a href="tel:0339911712">03-3991-1712</a></div></div>
+      </div>
+    </div>
+    <div class="map-link-row">
+      <a href="https://www.google.com/maps/place/?q=place_id:ChIJyQKNcQztGGARgJtXWUIWBG4" target="_blank" class="btn btn-primary" style="background:var(--pr);color:#fff;display:inline-flex;margin-top:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Googleマップで開く
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="name">キタミヒフ科クリニック</div>
+        <div class="addr">日本、〒176-0012 東京都練馬区豊玉北５丁目３−１４ 中井医院中井マンション</div>
+        <div class="addr">TEL: 03-3991-1712</div>
+      </div>
+      <nav class="footer-nav">
+        <a href="#about">クリニック案内</a>
+        <a href="#doctor">院長プロフィール</a>
+        <a href="#services">診療内容</a>
+        <a href="#reviews">口コミ</a>
+        <a href="#hours">診療時間</a>
+        <a href="#access">アクセス</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 キタミヒフ科クリニック All Rights Reserved.</span>
+      <span>Powered by AI Website Builder</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Service detail modal -->
+<div class="svc-modal-overlay" id="svcModalOverlay">
+  <div class="svc-modal" id="svcModal">
+    <div class="svc-modal-head">
+      <div class="svc-modal-icon"><svg id="svcModalIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"></svg></div>
+      <div class="svc-modal-title" id="svcModalTitle"></div>
+    </div>
+    <div class="svc-modal-body">
+      <p id="svcModalDesc"></p>
+      <button class="svc-modal-close" id="svcModalClose">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:750,once:true,offset:50});
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('on', window.scrollY > 60));
+
+// Burger menu
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('open');
+  navLinks.classList.remove('open');
+}));
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('thanksMsg').style.display = 'block';
+  e.target.reset();
+});
+
+// Service modal
+const overlay = document.getElementById('svcModalOverlay');
+const modalTitle = document.getElementById('svcModalTitle');
+const modalDesc = document.getElementById('svcModalDesc');
+const modalIcon = document.getElementById('svcModalIcon');
+
+document.querySelectorAll('.svc-card-footer').forEach(btn => {
+  btn.addEventListener('click', () => {
+    modalTitle.textContent = btn.dataset.title || '';
+    modalDesc.textContent = btn.dataset.desc || '';
+    modalIcon.innerHTML = btn.dataset.icon || '';
+    overlay.classList.add('open');
+  });
+});
+
+document.getElementById('svcModalClose').addEventListener('click', () => overlay.classList.remove('open'));
+overlay.addEventListener('click', e => { if(e.target === overlay) overlay.classList.remove('open'); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') overlay.classList.remove('open'); });
+</script>
+</body>
+</html>
